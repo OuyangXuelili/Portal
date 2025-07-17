@@ -1,0 +1,72 @@
+/* Container chung */
+.partner-block {
+  display: flex;
+  align-items: stretch;
+  background-color: #f4f4f7;
+  margin: 40px auto;
+  border-radius: 6px;
+  overflow: hidden;
+  max-width: 2000px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  flex-wrap: wrap;
+}
+
+/* Ảnh đối tác */
+.partner-image {
+  width: 500px;
+  object-fit: cover;
+  height: 100%;
+  min-height: 100%;
+}
+
+/* Nội dung bên phải */
+.partner-info {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Link website */
+.partner-info a {
+  color: #003366;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+/* Gạch đỏ bên trái tiêu đề */
+.partner-info h2 {
+  font-size: 24px;
+  color: #0a1e5e;
+  font-weight: 700;
+  margin-bottom: 16px;
+  border-left: 3px solid #d90000;
+  padding-left: 12px;
+}
+
+/* Mô tả nội dung */
+.partner-info p {
+  color: #444;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* Responsive */
+@media screen and (max-width: 992px) {
+  .partner-block {
+    flex-direction: column;
+  }
+
+  .partner-image {
+    width: 100%;
+    height: auto;
+  }
+
+  .partner-info {
+    padding: 24px;
+  }
+}

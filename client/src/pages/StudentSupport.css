@@ -1,0 +1,69 @@
+.ssup-main-content {
+  padding: 60px 20px;
+}
+
+.ssup-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.ssup-section-title {
+  font-size: 30px;
+  font-weight: bold;
+  color: #0b1b4b;
+  margin-bottom: 30px;
+}
+
+.ssup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 32px;
+}
+
+.ssup-card {
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+.ssup-card:hover {
+  transform: translateY(-4px);
+}
+
+.ssup-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.ssup-meta {
+  padding: 16px;
+}
+
+.ssup-tags {
+  font-size: 14px;
+  color: #b12121;
+  margin-bottom: 6px;
+  display: flex;
+  gap: 20px;
+}
+
+.ssup-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #0b1b4b;
+  margin-bottom: 12px;
+}
+
+.ssup-link {
+  font-size: 14px;
+  color: #c41c1c;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ssup-link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,70 @@
+.ss-main-content {
+  padding: 60px 20px;
+}
+
+.ss-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.ss-section-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: #0b1b4b;
+}
+
+.ss-scholarship-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 32px;
+}
+
+.ss-card {
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+.ss-card:hover {
+  transform: translateY(-4px);
+}
+
+.ss-card-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.ss-card-meta {
+  padding: 16px;
+}
+
+.ss-card-tags {
+  font-size: 14px;
+  color: #b12121;
+  margin-bottom: 8px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.ss-card-title {
+  font-size: 17px;
+  font-weight: bold;
+  color: #0b1b4b;
+  margin-bottom: 12px;
+}
+
+.ss-card-link {
+  font-size: 14px;
+  color: #c41c1c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ss-card-link:hover {
+  text-decoration: underline;
+}

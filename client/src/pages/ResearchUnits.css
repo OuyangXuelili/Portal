@@ -1,0 +1,55 @@
+.institute-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 40px;
+  flex-wrap: wrap;
+}
+
+.institute-card {
+  background-color: #fff;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  width: 300px;
+  display: flex;
+  flex-direction: column; /* Cho phép nội dung tự kéo dài chiều cao */
+  justify-content: space-between; /* Đẩy nút xuống đáy */
+  padding: 32px 16px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+  min-height: 200px; /* Hoặc auto + điều chỉnh khi cần */
+}
+
+.institute-card:hover {
+  transform: translateY(-4px);
+}
+
+.institute-logo {
+  height: 60px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.institute-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #0a1e5e;
+  margin-bottom: 20px;
+  text-align: center;
+  flex-grow: 1; /* Giữ cho phần text đẩy nút xuống nếu dài */
+}
+
+.institute-button {
+  margin-top: auto;
+  padding: 8px 24px;
+  border: 1px solid #0a1e5e;
+  border-radius: 4px;
+  color: #0a1e5e;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.institute-button:hover {
+  background-color: #0a1e5e;
+  color: #fff;
+}

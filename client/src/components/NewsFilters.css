@@ -1,0 +1,28 @@
+
+.news-filters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.news-filters input,
+.news-filters select {
+  padding: 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  min-width: 300px;
+  font-size: 16px;
+}
+
+.news-filters button {
+  padding: 14px 28px;
+  background-color: #be1e2d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}

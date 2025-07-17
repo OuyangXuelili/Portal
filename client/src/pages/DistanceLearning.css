@@ -1,0 +1,203 @@
+.distance-learning .main-content {
+  padding: 40px 0;
+  background-color: #ffffff;
+}
+
+.distance-learning .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.main-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 24px;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.list {
+  padding-left: 20px;
+}
+
+.list li {
+  list-style-type: disc;
+  margin-bottom: 6px;
+}
+
+.link {
+  color: #1e40af;
+  text-decoration: underline;
+}
+
+.intro {
+  padding: 40px 0;
+  
+}
+
+.intro-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.intro-header .logo {
+  width: 200px;
+  height: auto;
+}
+
+.intro-text {
+  flex: 1;
+  min-width: 280px;
+}
+
+.intro-text h1 {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.intro-text h2 {
+  font-size: 22px;
+  color: #c00000;
+  margin-bottom: 12px;
+}
+
+.intro-text p {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.intro-btn {
+  background-color: #fda4af;
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.intro-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.benefit-box {
+  flex: 1;
+  min-width: 260px;
+  max-width: 32%;
+}
+
+.benefit-box .icon {
+  color: red;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.benefit-box h3 {
+  color: #111;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.benefit-box p {
+  color: #444;
+  line-height: 1.5;
+}
+
+.highlights {
+  background-color: #f9f9f9;
+  padding: 50px 0;
+  text-align: center;
+}
+
+.highlights-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 40px;
+}
+
+.highlight-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.stat-box {
+  min-width: 220px;
+}
+
+.stat-value {
+  font-size: 36px;
+  font-weight: bold;
+  color: #c00000;
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  font-size: 16px;
+  color: #111;
+}
+
+.quick-access {
+  padding: 60px 0;
+  background-color: #fff;
+}
+
+.quick-access-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+.access-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: space-between;
+}
+
+.access-item {
+  flex: 1;
+  min-width: 260px;
+  max-width: 32%;
+}
+
+.access-icon {
+  height: 64px;
+  margin-bottom: 16px;
+}
+
+.access-heading {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #111;
+}
+
+.access-item p {
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+.access-link {
+  font-weight: bold;
+  color: #c00000;
+  text-decoration: none;
+}
+

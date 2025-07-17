@@ -1,0 +1,58 @@
+/* White header with logo and navigation */
+.white-header {
+  background: white;
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.header-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  margin-left: -260px;
+  
+}
+
+.header-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  
+}
+
+.ptit-logo {
+  height: 40px;
+  width: auto;
+  margin-right: 15px;
+  object-fit: contain;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  margin-left: 8px;
+}
+
+.logo-text h1 {
+  color: #a0281d;
+  font-size: 10px;
+  font-weight: bold;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.logo-text p {
+  color: #666666;
+  font-size: 13px;
+  margin: 3px 0 0 0;
+  font-style: italic;
+}

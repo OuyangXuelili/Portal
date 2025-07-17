@@ -1,0 +1,140 @@
+.main-nav {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end; /* Dịch nav sang phải */
+  background: #fff;
+  font-size: 16px;
+  padding: 0;
+  margin: 0;
+  align-items: center;
+}
+
+.main-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 32px; /* Tăng khoảng cách cho thoáng */
+  margin: 0;
+  padding: 0;
+  margin-right: 40px; /* Dịch sang phải, chỉnh giá trị nếu cần */
+}
+
+.main-nav li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+}
+
+.main-nav a,
+.main-nav .active {
+  color: #333333;
+  text-decoration: none;
+  font-size: 16px;
+  position: relative;
+  padding-bottom: 5px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+  display: flex;
+  align-items: center; /* Để mũi tên nằm cùng dòng với chữ */
+  gap: 4px; /* Tạo khoảng cách nhỏ giữa chữ và mũi tên */
+}
+
+.main-nav a:hover,
+.main-nav .active:hover {
+  color: #a0281d;
+}
+
+.main-nav a.active,
+.main-nav .active {
+  color: #a0281d;
+  font-weight: 600;
+}
+
+/* Bỏ gạch chân dưới chân */
+.main-nav a.active::after,
+.main-nav .active::after {
+  content: none;
+}
+
+/* Dropdown Arrow */
+.dropdown-arrow {
+  margin-left: 2px;
+  font-size: 14px;
+  color: #333;
+  font-weight: normal;
+  transition: transform 0.2s ease;
+  opacity: 1;
+  display: inline-block;
+  vertical-align: middle; /* Đảm bảo nằm cùng dòng với chữ */
+  line-height: 1; /* Căn giữa theo chiều dọc */
+}
+
+.main-nav a:hover .dropdown-arrow,
+.main-nav .active:hover .dropdown-arrow {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* Dropdown Menu */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  min-width: 200px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  border-radius: 4px;
+  padding: 8px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 16px;
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+  background-color: #f5f5f5;
+  color: #d42c2c;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-nav {
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .main-nav ul {
+    gap: 8px;
+    margin-right: 0;
+  }
+  .main-nav a,
+  .main-nav .active {
+    font-size: 13px;
+    padding-bottom: 3px;
+  }
+  .dropdown-menu {
+    min-width: 150px;
+    font-size: 13px;
+  }
+}
