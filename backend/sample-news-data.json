@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Thông báo tuyển sinh đại học năm 2025",
+    "content": "Trường Đại học ABC thông báo về việc tuyển sinh đại học năm 2025. Thời gian nộp hồ sơ từ ngày 15/6/2025 đến 30/8/2025.\n\nCác ngành tuyển sinh:\n- Công nghệ thông tin\n- Kỹ thuật phần mềm\n- An toàn thông tin\n- Khoa học máy tính\n- Hệ thống thông tin\n\nHọc phí: 25.000.000 VNĐ/năm\nHình thức xét tuyển: Xét điểm thi THPT + Xét học bạ",
+    "imageUrl": "https://example.com/tuyen-sinh-2025.jpg",
+    "type": "Tuyển sinh",
+    "isPublished": true
+  },
+  {
+    "title": "Cuộc thi Code Marathon 2025 chính thức khởi động",
+    "content": "Cuộc thi lập trình Code Marathon 2025 do Khoa CNTT tổ chức sẽ diễn ra vào ngày 25-26/7/2025 tại Hội trường A.\n\nGiải thưởng:\n- Giải nhất: 10.000.000 VNĐ + Cúp vàng\n- Giải nhì: 7.000.000 VNĐ + Cúp bạc\n- Giải ba: 5.000.000 VNĐ + Cúp đồng\n- 10 giải khuyến khích: 1.000.000 VNĐ/giải\n\nĐăng ký tham gia tại: https://codemarathon.edu.vn\nHạn chót đăng ký: 20/7/2025",
+    "imageUrl": "https://example.com/code-marathon-2025.jpg",
+    "type": "Sự kiện",
+    "isPublished": true
+  },
+  {
+    "title": "Công bố kết quả nghiên cứu về AI trong y tế",
+    "content": "Nhóm nghiên cứu của GS. Nguyễn Văn A thuộc Khoa CNTT vừa công bố kết quả nghiên cứu về ứng dụng trí tuệ nhân tạo trong chẩn đoán y tế.\n\nNghiên cứu đã được đăng trên tạp chí quốc tế Nature Machine Intelligence với chỉ số Impact Factor 25.898.\n\nMô hình AI được phát triển có độ chính xác lên đến 97.5% trong việc phát hiện sớm ung thư phổi từ hình ảnh X-quang.\n\nĐây là nghiên cứu đầu tiên của Việt Nam trong lĩnh vực này được công nhận trên tạp chí hàng đầu thế giới.",
+    "imageUrl": "https://example.com/ai-research-2025.jpg",
+    "type": "Tin tức khoa học công nghệ",
+    "isPublished": true
+  },
+  {
+    "title": "Chương trình học bổng Excellence 2025-2026",
+    "content": "Trường thông báo về chương trình học bổng Excellence dành cho sinh viên xuất sắc năm học 2025-2026.\n\nĐối tượng:\n- Sinh viên có GPA >= 3.5/4.0\n- Có hoạt động tích cực trong các câu lạc bộ, đoàn thể\n- Không vi phạm nội quy trường\n\nGiá trị học bổng:\n- Loại A: 100% học phí + 3.000.000 VNĐ/tháng\n- Loại B: 75% học phí + 2.000.000 VNĐ/tháng\n- Loại C: 50% học phí + 1.000.000 VNĐ/tháng\n\nHạn nộp hồ sơ: 15/8/2025",
+    "imageUrl": "https://example.com/hoc-bong-2025.jpg",
+    "type": "Học bổng",
+    "isPublished": true
+  },
+  {
+    "title": "Hội thảo \"Blockchain và tương lai của công nghệ tài chính\"",
+    "content": "Khoa CNTT phối hợp với Công ty Blockchain Việt Nam tổ chức hội thảo về Blockchain và FinTech.\n\nThời gian: 14h00 ngày 30/7/2025\nĐịa điểm: Hội trường B, tầng 3\n\nDiễn giả:\n- TS. Trần Văn B - CTO Blockchain Vietnam\n- ThS. Lê Thị C - Lead Developer VinTech\n- PGS.TS. Phạm Văn D - Trưởng Khoa CNTT\n\nNội dung:\n- Tổng quan về công nghệ Blockchain\n- Ứng dụng trong ngân hàng và tài chính\n- Cơ hội việc làm trong lĩnh vực FinTech\n- Thảo luận và giải đáp thắc mắc\n\nMiễn phí tham gia, có cấp chứng nhận",
+    "imageUrl": "https://example.com/blockchain-seminar.jpg",
+    "type": "Hoạt động khoa học công nghệ",
+    "isPublished": true
+  },
+  {
+    "title": "Dự án hợp tác quốc tế với Đại học Stanford",
+    "content": "Trường ký kết thỏa thuận hợp tác với Đại học Stanford (Mỹ) trong lĩnh vực nghiên cứu trí tuệ nhân tạo.\n\nNội dung hợp tác:\n- Trao đổi sinh viên và giảng viên\n- Nghiên cứu chung về Machine Learning và Deep Learning\n- Chương trình đào tạo song bằng\n- Chia sẻ tài nguyên nghiên cứu\n\nThời gian thực hiện: 5 năm (2025-2030)\nKinh phí: 2.5 triệu USD\n\n10 sinh viên xuất sắc sẽ được chọn để tham gia chương trình trao đổi 1 năm tại Stanford.",
+    "imageUrl": "https://example.com/stanford-cooperation.jpg",
+    "type": "Chương trình - dự án",
+    "isPublished": true
+  },
+  {
+    "title": "Thông báo về lịch thi cuối kỳ học kỳ 2 năm học 2024-2025",
+    "content": "Phòng Đào tạo thông báo lịch thi cuối kỳ học kỳ 2 năm học 2024-2025.\n\nThời gian thi: 15/7/2025 - 30/7/2025\n\nQuy định thi:\n- Sinh viên mang theo thẻ sinh viên và CCCD/CMND\n- Có mặt trước giờ thi 15 phút\n- Không được mang tài liệu (trừ môn được phép)\n- Điện thoại phải tắt nguồn và nộp lại\n\nLưu ý:\n- Kiểm tra lịch thi trên hệ thống\n- Báo cáo ngay nếu có trùng lịch\n- Sinh viên vắng thi phải có đơn xin thi lại\n\nLiên hệ: Phòng Đào tạo - ĐT: 024.xxxx.xxxx",
+    "imageUrl": "https://example.com/exam-schedule.jpg",
+    "type": "Thông báo",
+    "isPublished": true
+  },
+  {
+    "title": "Câu lạc bộ Robotics chiến thắng tại cuộc thi quốc gia",
+    "content": "CLB Robotics của trường đã giành giải Nhất cuộc thi Robot quốc gia 2025 với dự án \"Robot hỗ trợ người khuyết tật\".\n\nThành viên đội thi:\n- Nguyễn Văn X - Trưởng nhóm (CNTT K20)\n- Trần Thị Y - Thành viên (CNTT K21)\n- Lê Văn Z - Thành viên (Cơ khí K20)\n- Phạm Thị T - Thành viên (Điện tử K21)\n\nSản phẩm:\nRobot có khả năng:\n- Nhận diện giọng nói và điều khiển bằng voice command\n- Hỗ trợ di chuyển cho người khuyết tật\n- Cảnh báo nguy hiểm và gọi cấp cứu tự động\n- Kết nối IoT để giám sát sức khỏe\n\nGiải thưởng: 50.000.000 VNĐ + Cơ hội thương mại hóa sản phẩm",
+    "imageUrl": "https://example.com/robotics-award.jpg",
+    "type": "Hoạt động sinh viên",
+    "isPublished": true
+  },
+  {
+    "title": "Chương trình trao đổi sinh viên với Nhật Bản",
+    "content": "Cơ hội tham gia chương trình trao đổi sinh viên 6 tháng tại Đại học Tokyo, Nhật Bản.\n\nYêu cầu:\n- Sinh viên năm 3, năm 4\n- GPA >= 3.2/4.0\n- Tiếng Anh IELTS 6.0+ hoặc TOEFL 80+\n- Tiếng Nhật N3 trở lên (ưu tiên)\n\nHỗ trợ:\n- Miễn học phí tại trường đối tác\n- Hỗ trợ chi phí sinh hoạt 800 USD/tháng\n- Vé máy bay khứ hồi\n- Bảo hiểm y tế\n- Hỗ trợ thủ tục visa\n\nSố lượng: 5 suất\nHạn nộp hồ sơ: 31/7/2025\n\nLiên hệ: Ms. Hoa - Phòng Hợp tác Quốc tế",
+    "imageUrl": "https://example.com/japan-exchange.jpg",
+    "type": "Trao đổi học bổng",
+    "isPublished": true
+  },
+  {
+    "title": "Dịch vụ tư vấn tâm lý miễn phí cho sinh viên",
+    "content": "Trung tâm Hỗ trợ Sinh viên triển khai dịch vụ tư vấn tâm lý miễn phí.\n\nĐối tượng:\n- Sinh viên gặp khó khăn trong học tập\n- Sinh viên có vấn đề về tâm lý, sức khỏe tinh thần\n- Sinh viên cần hỗ trợ định hướng nghề nghiệp\n- Sinh viên xa nhà, khó khăn về tài chính\n\nHình thức:\n- Tư vấn trực tiếp (đăng ký trước)\n- Tư vấn online qua Zoom\n- Tư vấn qua điện thoại\n- Tư vấn nhóm (workshop)\n\nLịch làm việc:\n- Thứ 2-6: 8h00-17h00\n- Thứ 7: 8h00-12h00\n- Hotline 24/7: 1900.xxxx.xxx\n\nĐịa điểm: Phòng 101, Nhà A1",
+    "imageUrl": "https://example.com/student-support.jpg",
+    "type": "Hỗ trợ sinh viên",
+    "isPublished": true
+  }
+]

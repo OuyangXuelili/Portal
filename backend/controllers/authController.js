@@ -5,24 +5,23 @@ const User = require('../models/User');
 // Register new user
 const register = async (req, res) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { username, fullName, email, password, role } = req.body;
 
     // Check if user exists
-    const existingUser = await User.findOne({ email });
+    const existingUser = await User.findOne({ 
+      $or: [{ email }, { username }] 
+    });
     if (existingUser) {
       return res.status(400).json({ message: 'User already exists' });
     }
 
-    // Hash password
-    const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(password, salt);
-
-    // Create user
+    // Create user - let the pre-save hook handle password hashing
     const user = new User({
-      name,
+      username,
+      fullName,
       email,
-      password: hashedPassword,
-      role: role || 'student'
+      password, // Don't hash here - let the model handle it
+      role: role || 'Sinh Viên'
     });
 
     await user.save();
@@ -39,7 +38,8 @@ const register = async (req, res) => {
       token,
       user: {
         id: user._id,
-        name: user.name,
+        username: user.username,
+        fullName: user.fullName,
         email: user.email,
         role: user.role
       }
@@ -52,16 +52,23 @@ const register = async (req, res) => {
 // Login user
 const login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { username, password } = req.body;
 
-    // Check if user exists
-    const user = await User.findOne({ email });
+    // Check if user exists by username or email
+    const user = await User.findOne({ 
+      $or: [{ username }, { email: username }] 
+    });
     if (!user) {
       return res.status(400).json({ message: 'Invalid credentials' });
     }
 
-    // Check password
-    const isMatch = await bcrypt.compare(password, user.password);
+    // Check if user is active
+    if (user.status === 'inactive') {
+      return res.status(400).json({ message: 'Tài khoản đã bị khóa' });
+    }
+
+    // Check password using the model method
+    const isMatch = await user.comparePassword(password);
     if (!isMatch) {
       return res.status(400).json({ message: 'Invalid credentials' });
     }
@@ -78,9 +85,11 @@ const login = async (req, res) => {
       token,
       user: {
         id: user._id,
-        name: user.name,
+        username: user.username,
+        fullName: user.fullName,
         email: user.email,
-        role: user.role
+        role: user.role,
+        status: user.status
       }
     });
   } catch (error) {

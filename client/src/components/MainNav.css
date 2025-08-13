@@ -1,7 +1,8 @@
 .main-nav {
   width: 100%;
   display: flex;
-  justify-content: flex-end; /* Dịch nav sang phải */
+  justify-content: flex-end;
+  /* Dịch nav sang phải */
   background: #fff;
   font-size: 16px;
   padding: 0;
@@ -12,10 +13,12 @@
 .main-nav ul {
   display: flex;
   list-style: none;
-  gap: 32px; /* Tăng khoảng cách cho thoáng */
+  gap: 32px;
+  /* Tăng khoảng cách cho thoáng */
   margin: 0;
   padding: 0;
-  margin-right: 40px; /* Dịch sang phải, chỉnh giá trị nếu cần */
+  margin-right: 40px;
+  /* Dịch sang phải, chỉnh giá trị nếu cần */
 }
 
 .main-nav li {
@@ -30,14 +33,16 @@
 .main-nav .active {
   color: #333333;
   text-decoration: none;
-  font-size: 16px;
+  font-size: 12px;
   position: relative;
   padding-bottom: 5px;
   transition: color 0.2s ease;
   white-space: nowrap;
   display: flex;
-  align-items: center; /* Để mũi tên nằm cùng dòng với chữ */
-  gap: 4px; /* Tạo khoảng cách nhỏ giữa chữ và mũi tên */
+  align-items: center;
+  /* Để mũi tên nằm cùng dòng với chữ */
+  gap: 4px;
+  /* Tạo khoảng cách nhỏ giữa chữ và mũi tên */
 }
 
 .main-nav a:hover,
@@ -66,8 +71,10 @@
   transition: transform 0.2s ease;
   opacity: 1;
   display: inline-block;
-  vertical-align: middle; /* Đảm bảo nằm cùng dòng với chữ */
-  line-height: 1; /* Căn giữa theo chiều dọc */
+  vertical-align: middle;
+  /* Đảm bảo nằm cùng dòng với chữ */
+  line-height: 1;
+  /* Căn giữa theo chiều dọc */
 }
 
 .main-nav a:hover .dropdown-arrow,
@@ -87,7 +94,7 @@
   left: 0;
   background: white;
   min-width: 200px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   padding: 8px 0;
   opacity: 0;
@@ -101,6 +108,10 @@
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
 }
 
 .dropdown-menu a {
@@ -118,23 +129,123 @@
 }
 
 /* Responsive Design */
-@media (max-width: 768px) {
+@media (max-width: 1000px) {
   .main-nav {
     gap: 1rem;
     flex-wrap: wrap;
     justify-content: center;
   }
+
   .main-nav ul {
     gap: 8px;
     margin-right: 0;
   }
+
   .main-nav a,
   .main-nav .active {
     font-size: 13px;
     padding-bottom: 3px;
   }
+
   .dropdown-menu {
     min-width: 150px;
     font-size: 13px;
+  }
+}
+
+/* Hamburger và Sidebar */
+.hamburger {
+  display: none;
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.sidebar {
+  position: fixed;
+  top: 59px;
+  right: 0;
+  width: 220px;
+  height: 100vh;
+  background-color: #fff;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+
+/* Responsive */
+@media (max-width: 800px) {
+  .main-nav ul {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+
+/* Khi ở trong sidebar, hiển thị menu theo chiều dọc */
+.sidebar ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  justify-content: flex-start;
+  height: auto;
+}
+
+.sidebar a,
+.sidebar .active {
+  font-size: 14px;
+  padding: 10px 12px;
+  display: block;
+  width: 100%;
+}
+
+.sidebar-close {
+  display: none;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 10px 12px;
+  color: black;
+  border-radius: 4px;
+  align-self: flex-end;
+  margin-bottom: 10px;
+}
+
+/* Chỉ hiển thị nút close trên mobile */
+@media (max-width: 800px) {
+  .sidebar-close {
+    display: block;
+  }
+}
+
+.sidebar-close {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 24px;
+  font-weight: bold;
+  color: black;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+@media (max-width: 800px) {
+  .sidebar-close {
+    display: block;
+    margin: 10px 0 0 0;
   }
 }

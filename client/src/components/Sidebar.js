@@ -119,10 +119,24 @@ const Sidebar = () => {
     <aside className="sidebar">
       <div className="sidebar-header">
         <div className="admin-info">
-          <div className="admin-avatar">
-            <span>{user?.fullName?.charAt(0) || 'A'}</span>
+          <div className="ptit-logo">
+            <img 
+              src="/images/ptit-logo.png" 
+              alt="PTIT Logo" 
+              className="logo-img"
+              onError={(e) => {
+                e.target.style.display = 'none';
+                e.target.nextSibling.style.display = 'flex';
+              }}
+            />
+            <div className="logo-fallback" style={{display: 'none'}}>
+              <span>PTIT</span>
+            </div>
           </div>
-          <span className="admin-label">Admin</span>
+          <div className="admin-text">
+            <div className="admin-title">PTIT Admin</div>
+            <div className="admin-subtitle">Xin chào, {user?.fullName || 'Administrator'}</div>
+          </div>
         </div>
       </div>
 

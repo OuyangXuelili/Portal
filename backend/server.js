@@ -6,7 +6,9 @@ const dotenv = require('dotenv');
 // Import routes
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
-const newsRoutes = require('./routes/news');
+const newsRoutes = require('./routes/newsController'); // Updated to use controller-based routes
+const uploadRoutes = require('./routes/upload'); // Add upload routes
+const commentRoutes = require('./routes/comments'); // Add comment routes
 
 // Load environment variables
 dotenv.config();
@@ -91,6 +93,11 @@ app.get('/api/test', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/news', newsRoutes);
+app.use('/api/upload', uploadRoutes); // Add upload routes
+app.use('/api/comments', commentRoutes); // Add comment routes
+
+// Serve static files (uploaded images)
+app.use('/uploads', express.static('uploads'));
 
 // Root route
 app.get('/api', (req, res) => {

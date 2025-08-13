@@ -1,0 +1,294 @@
+{
+  "info": {
+    "name": "University Portal API Collection",
+    "description": "Complete API collection for University Portal system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwt_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5001/api"
+    },
+    {
+      "key": "jwt_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "🔐 Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"password123\",\n  \"fullName\": \"Test User\",\n  \"email\": \"test@university.edu.vn\",\n  \"phone\": \"0123456789\",\n  \"role\": \"Sinh Viên\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👥 Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["users"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get User By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/:id",
+              "host": ["{{base_url}}"],
+              "path": ["users", ":id"],
+              "variable": [
+                { "key": "id", "value": "user_id_here" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📰 News",
+      "item": [
+        {
+          "name": "Get Public News",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/news?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["news"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All News",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/news/all?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["news", "all"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get News For Admin",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/news/admin?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["news", "admin"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get News By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/news/:id",
+              "host": ["{{base_url}}"],
+              "path": ["news", ":id"],
+              "variable": [
+                { "key": "id", "value": "news_id_here" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create News",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Test News Title\",\n  \"content\": \"This is a test news content with more than 20 characters to pass validation.\",\n  \"type\": \"Tin tức\",\n  \"imageUrl\": \"\",\n  \"isPublished\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/news",
+              "host": ["{{base_url}}"],
+              "path": ["news"]
+            }
+          }
+        },
+        {
+          "name": "Update News",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated News Title\",\n  \"content\": \"This is updated news content with more than 20 characters.\",\n  \"type\": \"Thông báo\",\n  \"isPublished\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/news/:id",
+              "host": ["{{base_url}}"],
+              "path": ["news", ":id"],
+              "variable": [
+                { "key": "id", "value": "news_id_here" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete News",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/news/:id",
+              "host": ["{{base_url}}"],
+              "path": ["news", ":id"],
+              "variable": [
+                { "key": "id", "value": "news_id_here" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get News Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/news/stats/summary",
+              "host": ["{{base_url}}"],
+              "path": ["news", "stats", "summary"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📁 Upload",
+      "item": [
+        {
+          "name": "Upload News Image",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/upload/news-image",
+              "host": ["{{base_url}}"],
+              "path": ["upload", "news-image"]
+            }
+          }
+        },
+        {
+          "name": "Delete News Image",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/upload/news-image/:filename",
+              "host": ["{{base_url}}"],
+              "path": ["upload", "news-image", ":filename"],
+              "variable": [
+                { "key": "filename", "value": "image_filename.jpg" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

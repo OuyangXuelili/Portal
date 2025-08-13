@@ -22,6 +22,59 @@
   gap: 0.75rem;
 }
 
+.ptit-logo {
+  width: 50px;
+  height: 50px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.logo-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: white;
+  border: 2px solid #fca5a5;
+}
+
+.admin-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.admin-subtitle {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #bdc3c7;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .admin-avatar {
   width: 40px;
   height: 40px;
@@ -37,6 +90,65 @@
 .admin-label {
   font-size: 1.1rem;
   font-weight: 500;
+}
+
+/* Student Sidebar Specific Styles */
+.student-sidebar {
+  background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 50%, #1d4ed8 100%);
+}
+
+.student-sidebar .sidebar-header {
+  border-bottom: 1px solid #3730a3;
+  background: rgba(30, 58, 138, 0.3);
+}
+
+.student-sidebar .admin-text {
+  flex: 1;
+}
+
+.student-sidebar .admin-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: #fbbf24;
+}
+
+.student-sidebar .admin-subtitle {
+  font-size: 0.85rem;
+  color: #e5e7eb;
+  margin-bottom: 0.25rem;
+}
+
+.student-sidebar .student-id {
+  font-size: 0.75rem;
+  color: #a3a3a3;
+  font-family: 'Courier New', monospace;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.student-sidebar .sidebar-section-title {
+  color: #fbbf24;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.student-sidebar .sidebar-item {
+  border-left: 3px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.student-sidebar .sidebar-item:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-left-color: #fbbf24;
+}
+
+.student-sidebar .sidebar-item.active {
+  background: rgba(59, 130, 246, 0.3);
+  border-left-color: #fbbf24;
+  color: #fbbf24;
 }
 
 .sidebar-nav {

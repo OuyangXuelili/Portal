@@ -38,10 +38,10 @@ export const AuthProvider = ({ children }) => {
     checkAuth();
   }, []);
 
-  const login = async (email, password, rememberMe = false) => {
+  const login = async (username, password, rememberMe = false) => {
     try {
       const response = await api.post('/auth/login', {
-        email,
+        username,
         password,
         rememberMe
       });

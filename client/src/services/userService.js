@@ -74,6 +74,43 @@ export const userService = {
     }
   },
 
+  // Set custom password for user (Admin only)
+  setCustomPassword: async (id, password) => {
+    try {
+      const response = await api.post(`/users/${id}/set-password`, { password });
+      return response.data;
+    } catch (error) {
+      throw error.response?.data || { message: 'Đặt mật khẩu thất bại' };
+    }
+  },
+
+  // Change own password
+  changePassword: async (passwordData) => {
+    try {
+      console.log('UserService - Đang gọi API đổi mật khẩu...');
+      const response = await api.post('/users/change-password', passwordData);
+      console.log('UserService - API đổi mật khẩu thành công:', response.data);
+      return response.data;
+    } catch (error) {
+      console.error('UserService - Lỗi đổi mật khẩu:', error);
+      
+      // Xử lý các loại lỗi cụ thể
+      if (error.response?.status === 401) {
+        throw { message: 'Mật khẩu hiện tại không đúng' };
+      } else if (error.response?.status === 404) {
+        throw { message: 'Không tìm thấy người dùng' };
+      } else if (error.response?.status === 400) {
+        throw { message: error.response.data?.message || 'Dữ liệu không hợp lệ' };
+      } else if (error.response?.data?.message) {
+        throw { message: error.response.data.message };
+      } else if (error.message) {
+        throw { message: error.message };
+      } else {
+        throw { message: 'Đổi mật khẩu thất bại' };
+      }
+    }
+  },
+
   // Get user statistics
   getUserStats: async () => {
     try {

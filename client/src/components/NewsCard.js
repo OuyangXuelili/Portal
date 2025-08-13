@@ -10,7 +10,7 @@ const NewsCard = ({ image, title, category, date }) => {
         <span className="date">📅 {date}</span>
       </div>
       <h3 className="title">{title}</h3>
-      <a href="#" className="read-more">Xem chi tiết →</a>
+      <button className="read-more" onClick={() => { /* TODO: Xử lý khi click */ }} style={{background:'none',border:'none',color:'#b30000',cursor:'pointer',padding:0}}>Xem chi tiết →</button>
     </div>
   );
 };

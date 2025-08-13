@@ -14,8 +14,22 @@ const TopBar = () => {
           <a href="#" className="active">VI</a>
           <a href="#">EN</a>
           <span className="separator">•</span>
-          <a href="#" className="social-icon"><img src="/images/facebook.png" alt="Facebook" /></a>
-          <a href="#" className="social-icon"><img src="/images/youtube.png" alt="YouTube" /></a>
+          <a
+            href="https://web.facebook.com/HocvienPTIT/?locale=vi_VN&_rdc=1&_rdr"
+            className="social-icon"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="/images/facebook.png" alt="Facebook" />
+          </a>
+          <a
+            href="https://www.youtube.com/@PChannels"
+            className="social-icon"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="/images/youtube.png" alt="YouTube" />
+          </a>
         </div>
         <div className="user-login">
           {user ? (

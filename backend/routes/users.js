@@ -52,9 +52,9 @@ router.get('/', authenticateToken, requireAdmin, async (req, res) => {
 // @access  Private/Admin
 router.post('/', authenticateToken, requireAdmin, async (req, res) => {
   try {
-    const { username, fullName, email, phone, password, role } = req.body;
+    const { username, fullName, email, phone, password, role, status } = req.body;
 
-    console.log('Create user request:', { username, fullName, email, role }); // Debug log
+    console.log('Create user request:', { username, fullName, email, role, status }); // Debug log
 
     // Validation
     if (!username || !fullName || !email || !password || !role) {
@@ -83,7 +83,8 @@ router.post('/', authenticateToken, requireAdmin, async (req, res) => {
       email: email.toLowerCase(),
       phone: phone || '',
       password, // Don't hash here - let the model handle it
-      role: role || 'Sinh Viên'
+      role: role || 'Sinh Viên',
+      status: status || 'active'
     });
 
     console.log('Saving new user...');
@@ -127,7 +128,7 @@ router.get('/:id', authenticateToken, requireAdmin, async (req, res) => {
 // @access  Private/Admin
 router.put('/:id', authenticateToken, requireAdmin, async (req, res) => {
   try {
-    const { fullName, email, phone, role, isActive } = req.body;
+    const { fullName, email, phone, role, status, isActive } = req.body;
     
     const user = await User.findById(req.params.id);
     
@@ -148,6 +149,7 @@ router.put('/:id', authenticateToken, requireAdmin, async (req, res) => {
     if (email) user.email = email.toLowerCase();
     if (phone !== undefined) user.phone = phone;
     if (role) user.role = role;
+    if (status !== undefined) user.status = status;
     if (isActive !== undefined) user.isActive = isActive;
 
     await user.save();
@@ -277,6 +279,96 @@ router.post('/:id/reset-password', authenticateToken, requireAdmin, async (req, 
     });
   } catch (error) {
     console.error('Reset password error:', error);
+    res.status(500).json({ message: 'Lỗi server' });
+  }
+});
+
+// @route   POST /users/:id/set-password
+// @desc    Set custom password for user (Admin only)
+// @access  Private/Admin
+router.post('/:id/set-password', authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const userId = req.params.id;
+    const { password } = req.body;
+    
+    if (!password) {
+      return res.status(400).json({ message: 'Mật khẩu không được để trống' });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({ message: 'Mật khẩu phải có ít nhất 6 ký tự' });
+    }
+    
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: 'Không tìm thấy người dùng' });
+    }
+    
+    console.log('Setting custom password for user:', user.username);
+
+    // Set the new password - let the pre-save hook handle hashing
+    user.password = password;
+    await user.save();
+
+    res.json({
+      message: 'Đặt mật khẩu thành công',
+      success: true
+    });
+  } catch (error) {
+    console.error('Set password error:', error);
+    res.status(500).json({ message: 'Lỗi server' });
+  }
+});
+
+// @route   POST /users/change-password
+// @desc    Change own password
+// @access  Private
+router.post('/change-password', authenticateToken, async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    
+    console.log('Change password request for user:', req.user.username);
+    console.log('User ID:', req.user._id);
+    
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ message: 'Vui lòng điền đầy đủ thông tin' });
+    }
+
+    if (newPassword.length < 6) {
+      return res.status(400).json({ message: 'Mật khẩu mới phải có ít nhất 6 ký tự' });
+    }
+    
+    // req.user đã là user object từ middleware auth
+    const user = req.user;
+    
+    if (!user) {
+      return res.status(404).json({ message: 'Không tìm thấy người dùng' });
+    }
+    
+    // Verify current password
+    const isCurrentPasswordValid = await user.comparePassword(currentPassword);
+    if (!isCurrentPasswordValid) {
+      return res.status(400).json({ message: 'Mật khẩu hiện tại không đúng' });
+    }
+
+    // Check if new password is different from current password
+    const isSamePassword = await user.comparePassword(newPassword);
+    if (isSamePassword) {
+      return res.status(400).json({ message: 'Mật khẩu mới phải khác mật khẩu hiện tại' });
+    }
+    
+    console.log('Changing password for user:', user.username);
+
+    // Set the new password - let the pre-save hook handle hashing
+    user.password = newPassword;
+    await user.save();
+
+    res.json({
+      message: 'Đổi mật khẩu thành công',
+      success: true
+    });
+  } catch (error) {
+    console.error('Change password error:', error);
     res.status(500).json({ message: 'Lỗi server' });
   }
 });

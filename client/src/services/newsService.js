@@ -11,6 +11,16 @@ export const newsService = {
     }
   },
 
+  // Get all news (including drafts) - for development/admin
+  getAllNews: async (params = {}) => {
+    try {
+      const response = await api.get('/news/all', { params });
+      return response.data;
+    } catch (error) {
+      throw error.response?.data || { message: 'Không thể tải tin tức' };
+    }
+  },
+
   // Get all news for admin
   getNewsAdmin: async (params = {}) => {
     try {

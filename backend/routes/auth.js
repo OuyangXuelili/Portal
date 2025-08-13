@@ -15,27 +15,22 @@ const generateToken = (userId) => {
 // @access  Public
 router.post('/login', async (req, res) => {
   try {
-    const { email, password, rememberMe } = req.body;
+    const { username, password, rememberMe } = req.body;
 
     // Validate input
-    if (!email || !password) {
-      return res.status(400).json({ message: 'Email và mật khẩu là bắt buộc' });
+    if (!username || !password) {
+      return res.status(400).json({ message: 'Tên đăng nhập và mật khẩu là bắt buộc' });
     }
 
-    console.log('Login attempt:', email); // Debug log
+    console.log('Login attempt:', username); // Debug log
 
-    // Find user by email or username
-    const user = await User.findOne({
-      $or: [
-        { email: email.toLowerCase() },
-        { username: email }
-      ]
-    });
+    // Find user by username
+    const user = await User.findOne({ username: username });
 
     console.log('User found:', user ? user.username : 'None'); // Debug log
 
     if (!user) {
-      return res.status(401).json({ message: 'Email hoặc mật khẩu không đúng' });
+      return res.status(401).json({ message: 'Tên đăng nhập hoặc mật khẩu không đúng' });
     }
 
     // Check if user is active
@@ -46,7 +41,7 @@ router.post('/login', async (req, res) => {
     // Verify password
     const isPasswordValid = await user.comparePassword(password);
     if (!isPasswordValid) {
-      return res.status(401).json({ message: 'Email hoặc mật khẩu không đúng' });
+      return res.status(401).json({ message: 'Tên đăng nhập hoặc mật khẩu không đúng' });
     }
 
     // Generate token

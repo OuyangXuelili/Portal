@@ -2,10 +2,10 @@ import api from './api';
 
 export const authService = {
   // Login user
-  login: async (email, password, rememberMe = false) => {
+  login: async (username, password, rememberMe = false) => {
     try {
       const response = await api.post('/auth/login', {
-        email,
+        username,
         password,
         rememberMe
       });

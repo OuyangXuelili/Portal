@@ -16,15 +16,15 @@
 .header-left {
   display: flex;
   align-items: center;
-  margin-left: -260px;
-  
+  margin-left: -60px;
+
 }
 
 .header-right {
   flex: 1;
   display: flex;
   justify-content: flex-end;
-  
+  margin-left: 20px;
 }
 
 .ptit-logo {
@@ -55,4 +55,42 @@
   font-size: 13px;
   margin: 3px 0 0 0;
   font-style: italic;
+}
+
+.header-left {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 800px) {
+  .logo-text h1 {
+    font-size: 9px;
+  }
+
+  .logo-text p {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 500px) {
+  .header-left {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-right {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-end;
+    /* canh phải */
+    display: flex;
+    margin-top: 10px;
+  }
 }

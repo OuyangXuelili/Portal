@@ -5,7 +5,7 @@ import './Login.css';
 
 const Login = () => {
   const [formData, setFormData] = useState({
-    email: '',
+    username: '',
     password: '',
     rememberMe: false
   });
@@ -29,7 +29,7 @@ const Login = () => {
     setError('');
 
     try {
-      const result = await login(formData.email, formData.password, formData.rememberMe);
+      const result = await login(formData.username, formData.password, formData.rememberMe);
       
       if (result.success) {
         // Redirect based on user role
@@ -69,14 +69,15 @@ const Login = () => {
               )}
 
               <div className="form-group">
-                <label htmlFor="email" className="form-label">Email hoặc Tên đăng nhập</label>
+                <label htmlFor="username" className="form-label">Tên đăng nhập</label>
                 <input
                   type="text"
-                  id="email"
-                  name="email"
-                  value={formData.email}
+                  id="username"
+                  name="username"
+                  value={formData.username}
                   onChange={handleChange}
                   className="form-control"
+                  placeholder="admin"
                   required
                 />
               </div>

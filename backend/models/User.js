@@ -40,6 +40,11 @@ const userSchema = new mongoose.Schema({
     enum: ['Admin', 'Giảng Viên', 'Sinh Viên'],
     default: 'Sinh Viên'
   },
+  status: {
+    type: String,
+    enum: ['active', 'inactive'],
+    default: 'active'
+  },
   isActive: {
     type: Boolean,
     default: true

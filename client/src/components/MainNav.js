@@ -1,12 +1,23 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import './MainNav.css';
-const MainNav = () => (
-  <nav className="main-nav">
+
+const MainNav = () => {
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 800);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 800);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
+
+  const menuItems = (
     <ul>
       <li className="dropdown">
-        <Link to="/" className="active">
-               Trang chủ <span className="dropdown-arrow"></span>
-        </Link>
+        <Link to="/" className="active">Trang chủ <span className="dropdown-arrow"></span></Link>
       </li>
       <li className="dropdown">
         <span className="active">Giới thiệu <span className="dropdown-arrow">▾</span></span>
@@ -31,7 +42,6 @@ const MainNav = () => (
           <Link to="/internationaltraining">Đào tạo quốc tế</Link>
           <Link to="/distancelearning">Đào tạo từ xa</Link>
           <Link to="/parttime">Đào tạo vừa làm vừa học</Link>
-        
         </div>
       </li>
       <li className="dropdown">
@@ -40,7 +50,6 @@ const MainNav = () => (
           <Link to="/admissionundergraduate">Tuyển sinh đại học</Link>
           <Link to="/admissionpostgraduate">Tuyển sinh sau đại học</Link>
           <Link to="/admissionother">Tuyển sinh khác</Link>
-        
         </div>
       </li>
       <li className="dropdown">
@@ -50,7 +59,6 @@ const MainNav = () => (
           <Link to="/scienceactivities">Hoạt động Khoa học Công nghệ</Link>
           <Link to="/researchunits">Đơn vị nghiên cứu</Link>
           <Link to="/sciencedocuments">Văn bản – Quy định</Link>
-          
         </div>
       </li>
       <li className="dropdown">
@@ -59,7 +67,6 @@ const MainNav = () => (
           <Link to="/internationalprojects">Chương trình – Dự án</Link>
           <Link to="/partnernetwork">Mạng lưới đối tác</Link>
           <Link to="/scholarshipexchange">Trao đổi học bổng</Link>
-
         </div>
       </li>
       <li className="dropdown">
@@ -69,11 +76,30 @@ const MainNav = () => (
           <Link to="/studentscholarships">Học bổng</Link>
           <Link to="/studentsupport">Hỗ trợ sinh viên</Link>
           <Link to="https://slink.ptit.edu.vn/tai-chinh/cong-no">Dịch vụ cho sinh viên</Link>
-          
         </div>
       </li>
     </ul>
-  </nav>
-);
+  );
+
+  return (
+    <nav className="main-nav">
+      {isMobile ? (
+        <>
+          <button className="hamburger" onClick={toggleSidebar}>
+            &#9776;
+          </button>
+          {sidebarOpen && (
+            <div className="sidebar">
+              <div className="sidebar-close" onClick={() => setSidebarOpen(false)}>✕</div>
+              {menuItems}
+            </div>
+          )}
+        </>
+      ) : (
+        menuItems
+      )}
+    </nav>
+  );
+};
 
 export default MainNav;
